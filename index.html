@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>會考文法單選 — 名詞子句 that 用法 + Bloom 層次</title>
+<style>
+  :root {
+    --primary: #1a1a2e; --accent: #e8643a; --accent2: #4fc3f7;
+    --success: #81c784; --warn: #ffb74d; --bg: #f5f7fa; --card: #fff; --text: #333; --border: #ddd;
+    --bu: #42a5f5; --ba: #ffa726; --ban: #ab47bc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans TC', sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7; padding: 12px;
+  }
+  .container { max-width: 720px; margin: 0 auto; }
+  .header { text-align: center; padding: 24px 10px 16px; margin-bottom: 16px; }
+  .header h1 { font-size: 1.25em; color: var(--primary); }
+  .header .sub { color: #888; font-size: 0.82em; margin-top: 4px; }
+  .qcard {
+    background: var(--card); border-radius: 10px; box-shadow: 0 1px 8px rgba(0,0,0,.07);
+    margin-bottom: 14px; overflow: hidden; border-left: 4px solid var(--accent2);
+  }
+  .qcard.analyze { border-left-color: var(--ban); }
+  .qcard.apply { border-left-color: var(--ba); }
+  .qcard.understand { border-left-color: var(--bu); }
+  .qhead {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 14px 6px;
+  }
+  .qnum { font-weight: 700; font-size: 0.85em; color: var(--primary); }
+  .bloom-badge {
+    display: inline-block; padding: 1px 8px; border-radius: 10px;
+    font-size: 0.7em; font-weight: 600; color: #fff;
+  }
+  .bb-u { background: var(--bu); }
+  .bb-ap { background: var(--ba); }
+  .bb-an { background: var(--ban); }
+  .qtext { padding: 2px 14px 8px; font-size: 0.95em; }
+  .qtext .blank { color: var(--accent); font-weight: 700; }
+  .options { padding: 0 14px 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .opt-btn {
+    padding: 6px 16px; border: 2px solid var(--border); border-radius: 8px;
+    background: #fff; cursor: pointer; font-size: 0.88em; font-weight: 500;
+    transition: .15s; min-width: 60px; text-align: center;
+  }
+  .opt-btn:hover { border-color: var(--accent2); background: rgba(79,195,247,.06); }
+  .opt-btn.selected { border-color: var(--accent2); background: rgba(79,195,247,.14); font-weight: 700; }
+  .opt-btn.correct { border-color: var(--success); background: rgba(129,199,132,.15); color: #2e7d32; }
+  .opt-btn.wrong { border-color: #ef5350; background: rgba(239,83,80,.08); color: #c62828; }
+  .opt-btn.show-correct { border-color: var(--success); background: rgba(129,199,132,.1); color: #2e7d32; }
+  .explain {
+    display: none; padding: 8px 14px 12px; font-size: 0.82em;
+    border-top: 1px solid #eee; margin-top: 6px; color: #555;
+  }
+  .explain.show { display: block; }
+  .explain strong { color: var(--primary); }
+  .controls {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    justify-content: center; margin: 20px 0 10px;
+  }
+  .btn {
+    padding: 10px 24px; border: none; border-radius: 8px;
+    font-size: 0.92em; font-weight: 600; cursor: pointer; transition: .2s;
+  }
+  .btn-check { background: var(--accent); color: #fff; }
+  .btn-check:hover { opacity: .85; }
+  .btn-reset { background: var(--border); color: var(--text); }
+  .btn-reset:hover { background: #ccc; }
+  .btn-answer { background: var(--primary); color: #fff; }
+  .btn-answer:hover { opacity: .85; }
+  .score-box {
+    text-align: center; padding: 12px; border-radius: 8px;
+    font-weight: 700; font-size: 1em; margin-bottom: 16px; display: none;
+  }
+  .score-box.show { display: block; }
+  .score-box.perfect { background: rgba(129,199,132,.18); color: #2e7d32; border: 1px solid var(--success); }
+  .score-box.good { background: rgba(255,183,77,.15); color: #e65100; border: 1px solid var(--warn); }
+  .score-box.try { background: rgba(239,83,80,.08); color: #c62828; border: 1px solid #ef5350; }
+  .summary {
+    background: var(--card); border-radius: 10px; box-shadow: 0 1px 8px rgba(0,0,0,.07);
+    padding: 16px 18px; margin-bottom: 20px;
+  }
+  .summary h3 { font-size: 1em; color: var(--primary); margin-bottom: 8px; }
+  .stbl { width: 100%; border-collapse: collapse; font-size: 0.82em; }
+  .stbl th { background: var(--primary); color: #fff; padding: 5px 8px; text-align: center; }
+  .stbl td { padding: 5px 8px; border-bottom: 1px solid var(--border); }
+  .stbl tr:last-child td { border: none; }
+  .tips { padding-left: 18px; font-size: 0.82em; }
+  .tips li { margin-bottom: 3px; }
+  @media (max-width: 500px) {
+    .qtext { font-size: 0.88em; }
+    .opt-btn { padding: 5px 12px; font-size: 0.82em; min-width: 50px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+  <h1>會考文法單選練習 — 名詞子句 that 用法</h1>
+  <div class="sub">20 題 ｜ Bloom 認知層次 ｜ 國二下～國三</div>
+</div>
+<div id="quiz"></div>
+<div class="controls">
+  <button class="btn btn-check" onclick="checkAll()">✅ 核對答案</button>
+  <button class="btn btn-answer" onclick="showAll()">📖 看全部解答</button>
+  <button class="btn btn-reset" onclick="resetAll()">↺ 全部重選</button>
+</div>
+<div class="score-box" id="score"></div>
+<div class="summary">
+  <h3>📊 Bloom 認知層次分布</h3>
+  <table class="stbl">
+    <tr><th>層次</th><th>說明</th><th>題號</th><th>題數</th></tr>
+    <tr><td><span class="bloom-badge bb-u">理解</span></td><td>辨識 that 子句基本結構</td><td>2,4,11,14,15,18,20</td><td>7</td></tr>
+    <tr><td><span class="bloom-badge bb-ap">應用</span></td><td>在句型中正確運用 that</td><td>1,5,8,12,16,17,19</td><td>7</td></tr>
+    <tr><td><span class="bloom-badge bb-an">分析</span></td><td>區分 that 與其他引導詞</td><td>3,6,7,9,10,13</td><td>6</td></tr>
+  </table>
+</div>
+<div class="summary">
+  <h3>📖 名詞子句 that 用法重點</h3>
+  <table class="stbl">
+    <tr><th>類型</th><th>說明</th><th>例句</th></tr>
+    <tr><td><strong>當受詞</strong></td><td>動詞後，that 可省略</td><td>I know (that) he is right.</td></tr>
+    <tr><td><strong>當主詞</strong></td><td>句首，that 不可省，動詞單數</td><td>That he passed is great.</td></tr>
+    <tr><td><strong>當真主詞</strong></td><td>It is adj + that 子句</td><td>It is important that you study.</td></tr>
+    <tr><td><strong>主詞補語</strong></td><td>be 動詞後</td><td>The problem is that ...</td></tr>
+    <tr><td><strong>同位語</strong></td><td>抽象名詞後補充</td><td>The news that we won...</td></tr>
+    <tr><td><strong>形容詞補語</strong></td><td>形容詞後</td><td>I'm afraid that ...</td></tr>
+  </table>
+  <h3 style="margin-top:10px">⚠️ 易混淆點</h3>
+  <ul class="tips">
+    <li><strong>that vs what</strong>：子句缺受詞/主詞 → what；子句完整 → that</li>
+    <li><strong>that vs if/whether</strong>：確定事實 → that；「是否」→ if/whether</li>
+    <li><strong>that vs why</strong>：The reason + why（reason + that 不合慣用）</li>
+    <li><strong>whether ... or not</strong>：固定搭配，不可用 that</li>
+  </ul>
+</div>
+<div style="text-align:center;padding:12px 0 30px;color:#aaa;font-size:0.75em;">國二下・名詞子句 that 用法・Bloom 認知層次</div>
+</div>
+<script>
+const Q = [
+  {q:"It is important ______ you finish your homework on time.",opts:["what","that","which","who"],ans:1,exp:"It is important + that 子句，that 引導真主詞（真正主詞在後面）。that 不可省略。",type:"that 子句當真主詞",bl:"應用",blc:"apply"},
+  {q:"The problem is ______ we don't have enough time.",opts:["what","that","which","who"],ans:1,exp:"The problem is that...，that 引導名詞子句當主詞補語（S.C.）。",type:"that 子句當主詞補語",bl:"理解",blc:"understand"},
+  {q:"______ she said surprised everyone.",opts:["That","What","Which","Who"],ans:1,exp:"What she said = the thing that she said。what 當 said 的受詞，在句中當主詞（非 that）。混淆題。",type:"wh- 子句當主詞",bl:"分析",blc:"analyze"},
+  {q:"My mother told me ______ I should be more careful.",opts:["what","that","which","whom"],ans:1,exp:"told me + that 子句，that 引導直接受詞（可省略）。",type:"that 子句當受詞",bl:"理解",blc:"understand"},
+  {q:"The news ______ our team won made us very happy.",opts:["what","which","that","who"],ans:2,exp:"The news that...，that 引導同位語子句，補充 news 的具體內容。",type:"that 子句當同位語",bl:"應用",blc:"apply"},
+  {q:"The reason ______ he was late is still unknown.",opts:["that","why","what","which"],ans:1,exp:"The reason + why 子句，表原因。混淆題：reason that 不合慣用。",type:"wh- 子句（混淆題）",bl:"分析",blc:"analyze"},
+  {q:"I'm not sure ______ he is telling the truth.",opts:["that","what","if","which"],ans:2,exp:"「是否」：I'm not sure if...，if 表不確定性（非 that）。混淆題。",type:"if 子句（混淆題）",bl:"分析",blc:"analyze"},
+  {q:"______ he didn't come to the party is a pity.",opts:["What","That","Which","Who"],ans:1,exp:"That he didn't come... 是名詞子句當主詞。that 引導陳述事實，不可省略。",type:"that 子句當主詞",bl:"應用",blc:"apply"},
+  {q:"I have no idea ______ he will come or not.",opts:["that","whether","what","which"],ans:1,exp:"whether ... or not 為固定搭配，表「是否」。混淆題：不可用 that。",type:"whether 子句（混淆題）",bl:"分析",blc:"analyze"},
+  {q:"Can you show me ______ I need to fill out this form?",opts:["that","what","who","whom"],ans:1,exp:"what I need = the things that I need，what 當 need 的受詞（非 that）。混淆題。",type:"wh- 子句（混淆題）",bl:"分析",blc:"analyze"},
+  {q:"The teacher explained ______ practice makes perfect.",opts:["what","which","that","who"],ans:2,exp:"explained + that 子句，that 引導受詞子句（可省略）。",type:"that 子句當受詞",bl:"理解",blc:"understand"},
+  {q:"I don't doubt ______ she is honest.",opts:["what","that","if","whether"],ans:1,exp:"don't doubt + that 子句，否定句後仍用 that 引導確定事實。",type:"that 子句當受詞",bl:"應用",blc:"apply"},
+  {q:"______ we need most is more time to prepare.",opts:["That","What","Which","Who"],ans:1,exp:"What we need = the thing that we need。what 當 need 的受詞（非 that）。混淆題。",type:"wh- 子句當主詞（混淆題）",bl:"分析",blc:"analyze"},
+  {q:"He told me ______ he had finished his homework.",opts:["what","that","which","when"],ans:1,exp:"told me + that 子句，that 引導受詞子句（可省略）。",type:"that 子句當受詞",bl:"理解",blc:"understand"},
+  {q:"The truth is ______ nobody knows the answer.",opts:["what","which","that","who"],ans:2,exp:"The truth is that...，that 引導名詞子句當主詞補語。",type:"that 子句當主詞補語",bl:"理解",blc:"understand"},
+  {q:"He was afraid ______ his parents would be angry.",opts:["that","what","which","whom"],ans:0,exp:"afraid + that 子句，that 引導形容詞補語（可省略）。",type:"that 子句當形容詞補語",bl:"應用",blc:"apply"},
+  {q:"______ she passed the test is good news for everyone.",opts:["What","That","Which","Who"],ans:1,exp:"That she passed... 是名詞子句當主詞，that 引導陳述事實，不可省略。",type:"that 子句當主詞",bl:"應用",blc:"apply"},
+  {q:"We all know ______ the earth goes around the sun.",opts:["what","which","that","who"],ans:2,exp:"know + that 子句，that 引導受詞子句（可省略）。",type:"that 子句當受詞",bl:"理解",blc:"understand"},
+  {q:"The fact ______ he is still alive is a miracle.",opts:["what","which","that","who"],ans:2,exp:"The fact that...，that 引導同位語子句，補充 fact 的具體內容。",type:"that 子句當同位語",bl:"應用",blc:"apply"},
+  {q:"The truth is ______ he never told anyone about it.",opts:["what","which","that","who"],ans:2,exp:"The truth is that...，that 引導名詞子句當主詞補語。",type:"that 子句當主詞補語",bl:"理解",blc:"understand"}
+];
+const L = ["A", "B", "C", "D"];
+const U = {};
+
+function qs(){return Q.map((q,i)=>{const k=`q${i}`,v=U[k];return `<div class="qcard ${q.blc}" id="qc-${i}"><div class="qhead"><span class="qnum">#${i+1}</span><span class="bloom-badge bb-${q.blc==='apply'?'ap':q.blc}">${q.bl}</span></div><div class="qtext">${q.q.replace('______',`<span class="blank">______</span>`)}</div><div class="options">${q.opts.map((o,j)=>{let c="opt-btn";if(v===j)c+=" selected";return `<div class="${c}" data-q="${i}" data-i="${j}" onclick="sel(this)">${L[j]}. ${o}</div>`}).join("")}</div><div class="explain" id="ex-${i}"><strong>答案：${L[q.ans]}. ${q.opts[q.ans]}</strong> ｜ ${q.type} ｜ ${q.exp}</div></div>`}).join("")}
+function sel(el){const i=parseInt(el.dataset.q),x=parseInt(el.dataset.i);U[`q${i}`]=x;document.querySelectorAll(`#qc-${i} .opt-btn`).forEach(b=>b.classList.remove("selected"));el.classList.add("selected");document.getElementById(`ex-${i}`).classList.remove("show")}
+document.getElementById("quiz").innerHTML=qs();
+
+function checkAll(){let c=0;Q.forEach((q,i)=>{const k=`q${i}`,v=U[k];document.querySelectorAll(`#qc-${i} .opt-btn`).forEach(b=>b.classList.remove("correct","wrong","show-correct"));if(v!==void 0){document.querySelectorAll(`#qc-${i} .opt-btn`).forEach((b,j)=>{if(j===q.ans)b.classList.add("correct");else if(j===v)b.classList.add("wrong")});if(v===q.ans)c++}document.getElementById(`ex-${i}`).classList.add("show")});const sb=document.getElementById("score");sb.classList.add("show");const p=Math.round(c/Q.length*100);if(p===100){sb.className="score-box show perfect";sb.textContent=`\uD83C\uDF89 \u6EFF\u5206\uFF01 ${c}/${Q.length} (${p}%)`}else if(p>=60){sb.className="score-box show good";sb.textContent=`\uD83D\uDC4D ${c}/${Q.length} (${p}%)`}else{sb.className="score-box show try";sb.textContent=`\uD83D\uDCAA ${c}/${Q.length} (${p}%) \u2014 \u9EDE\u300C\u770B\u5168\u90E8\u89E3\u7B54\u300D`}}
+function showAll(){Q.forEach((q,i)=>{const k=`q${i}`;if(U[k]===void 0)U[k]=q.ans;document.querySelectorAll(`#qc-${i} .opt-btn`).forEach((b,j)=>{b.classList.remove("selected","correct","wrong","show-correct");if(j===q.ans)b.classList.add("show-correct");if(j===U[k])b.classList.add("selected")});document.getElementById(`ex-${i}`).classList.add("show")})}
+function resetAll(){Q.forEach((q,i)=>{delete U[`q${i}`];document.querySelectorAll(`#qc-${i} .opt-btn`).forEach(b=>b.classList.remove("selected","correct","wrong","show-correct"));document.getElementById(`ex-${i}`).classList.remove("show")});document.getElementById("score").classList.remove("show");document.getElementById("score").className="score-box"}
+</script>
+</body>
+</html>
